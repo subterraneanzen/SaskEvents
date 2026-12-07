@@ -44,7 +44,7 @@
           "louis'-loft": "louis-loft"
         }
       },
-      "notes": "Events are loaded client-side by an Elfsight Event Calendar widget. The adapter reads the widget's public JSON (the same data the page loads), so no HTML scraping is needed. The widget also lists shows the venue's promoters run at Louis' and Coors Event Centre; these are mapped to those venues, not to Black Cat."
+      "notes": "Since late 2026 Elfsight's robots.txt disallows the widget data endpoint, so this source reports robots_disallowed and yields nothing; Black Cat's non-music nights (drag, trivia, art nights) now come from the AllEvents comedy/nightlife/arts sources, and its concerts from Songkick. Events are loaded client-side by an Elfsight Event Calendar widget. The adapter reads the widget's public JSON (the same data the page loads), so no HTML scraping is needed. The widget also lists shows the venue's promoters run at Louis' and Coors Event Centre; these are mapped to those venues, not to Black Cat."
     },
     {
       "id": "broadway-theatre",
@@ -79,6 +79,39 @@
       "frequencyHours": 24,
       "options": {},
       "notes": "Additional AllEvents Saskatoon category page, expected to use the same JSON-LD format as the Capitol page. URL pattern assumed, not confirmed by hand; the ingest report shows whether it yields events."
+    },
+    {
+      "id": "allevents-comedy",
+      "name": "AllEvents – Saskatoon comedy",
+      "url": "https://allevents.in/saskatoon/comedy",
+      "adapter": "jsonld",
+      "tier": 4,
+      "enabled": true,
+      "frequencyHours": 24,
+      "options": {},
+      "notes": "schema.org Event JSON-LD, same format as the other AllEvents pages. Tier 4: discovery only, never venue confirmation. Stand-up, improv and comedy nights (Art Bar, Broadway, bars). Also catches drag trivia nights whose venue is only named in the description."
+    },
+    {
+      "id": "allevents-nightlife",
+      "name": "AllEvents – Saskatoon parties, trivia, bingo & karaoke",
+      "url": "https://allevents.in/saskatoon/parties",
+      "adapter": "jsonld",
+      "tier": 4,
+      "enabled": true,
+      "frequencyHours": 24,
+      "options": {"extraPages": ["https://allevents.in/saskatoon/trivia", "https://allevents.in/saskatoon/bingo", "https://allevents.in/saskatoon/karaoke"]},
+      "notes": "schema.org Event JSON-LD, same format as the other AllEvents pages. Tier 4: discovery only, never venue confirmation. Bar nights that are not concerts: drag shows, trivia, bingo, karaoke, theme parties (Black Cat, Amigos, Capitol, pubs). The trivia/bingo/karaoke pages are keyword searches and also return unrelated events, which are categorised normally."
+    },
+    {
+      "id": "allevents-arts-markets",
+      "name": "AllEvents – Saskatoon arts, markets & craft fairs",
+      "url": "https://allevents.in/saskatoon/arts",
+      "adapter": "jsonld",
+      "tier": 4,
+      "enabled": true,
+      "frequencyHours": 24,
+      "options": {"extraPages": ["https://allevents.in/saskatoon/markets"]},
+      "notes": "schema.org Event JSON-LD, same format as the other AllEvents pages. Tier 4: discovery only, never venue confirmation. Art nights, screenings, paint nights, craft fairs and holiday markets. The markets page is a keyword search and also returns some conferences."
     },
     {
       "id": "sneakers-lipstick",

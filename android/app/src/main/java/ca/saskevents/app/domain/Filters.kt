@@ -39,6 +39,24 @@ data class FilterState(
     val isEmpty: Boolean get() = activeCount == 0
 }
 
+/**
+ * One-tap event types shown above the agenda. Picking one sets the type filter to exactly its categories;
+ * picking it again clears it. Finer choices stay in the filter sheet.
+ */
+enum class QuickType(val label: String, val categories: Set<String>) {
+    MUSIC("Music", setOf("live_music", "other_music")),
+    COMEDY("Comedy", setOf("comedy")),
+    BAR_NIGHTS("Trivia, bingo & drag", setOf("community")),
+    MARKETS("Markets & fairs", setOf("market")),
+    ARTS("Arts & theatre", setOf("arts_culture", "theatre", "workshop")),
+}
+
+/** The quick type matching the current type filter exactly, if any. */
+val FilterState.quickType: QuickType? get() = QuickType.entries.firstOrNull { it.categories == categories }
+
+fun FilterState.toggleQuickType(q: QuickType): FilterState =
+    copy(categories = if (categories == q.categories) emptySet() else q.categories)
+
 /** Where the user is searching from (no GPS: a city centre or a neighbourhood they pick). */
 data class SearchArea(
     val cityName: String,

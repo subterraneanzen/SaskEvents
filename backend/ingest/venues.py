@@ -39,6 +39,30 @@ def address_key(addr: Optional[str]) -> Optional[str]:
     return f"{m.group(1)}|{street}|{kind}"
 
 
+# Place names that say nothing about the actual venue ("Saskatoon, SK", "TBA").
+_GENERIC_PLACE = re.compile(r"^(saskatoon|sk|sask|saskatchewan|canada|ca|yxe|tba|tbd|various|various locations|"
+                            r"online|virtual|downtown|city|location tba|to be announced|s7\w\s?\w\w\w)$", re.I)
+
+
+def is_generic_place(name: Optional[str]) -> bool:
+    if not name or not name.strip():
+        return True
+    parts = [p.strip(" .") for p in re.split(r"[,|/]", name) if p.strip(" .")]
+    return bool(parts) and all(_GENERIC_PLACE.match(p) for p in parts)
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", s.lower().replace("&", "and"))
+
+
+def _handle(url: Optional[str]) -> Optional[str]:
+    """'https://www.instagram.com/blackcattavernyxe/' -> 'blackcattavernyxe'."""
+    if not url:
+        return None
+    m = re.match(r"https?://(?:www\.)?(?:instagram|facebook)\.com/([^/?#]+)", url.strip(), re.I)
+    return m.group(1).lower() if m else None
+
+
 class VenueRegistry:
     def __init__(self, config: dict, previous_venues: Optional[list[dict]] = None):
         self.city = config["city"]
@@ -58,6 +82,14 @@ class VenueRegistry:
         for vid, v in self.venues.items():
             for n in [v["name"]] + v.get("aliases", []):
                 self._index[norm_name(n)] = vid
+        # Distinctive spellings of each curated venue, for finding it named inside a description.
+        self._mention_keys: list[tuple[str, str]] = []
+        for vid, v in self.venues.items():
+            keys = {_squash(n) for n in [v["name"]] + v.get("aliases", [])}
+            keys |= {_squash(h) for h in (_handle(v.get("instagram")), _handle(v.get("facebook"))) if h}
+            for k in keys:
+                if len(k) >= 8 and not is_generic_place(k):
+                    self._mention_keys.append((k, vid))
         # Carry forward geocodes from the previous run so we do not re-query.
         self.prev = {v["id"]: v for v in (previous_venues or [])}
         for vid, v in self.venues.items():
@@ -80,7 +112,13 @@ class VenueRegistry:
             self._absorb_geo(ev.venue_id, ev)
             return ev.venue_id
         name = ev.venue_name
-        if name:
+        # Listing gives only the city ("Saskatoon, SK"): the venue is often named in the text instead
+        # ("Drag Trivia ... at @blackcattavern"). Only a single unambiguous curated venue counts.
+        if is_generic_place(name):
+            vid = self.mentioned_venue(" ".join(x for x in (ev.title, ev.description) if x))
+            if vid:
+                return vid
+        if name and not (is_generic_place(name) and ev.venue_address):
             n = norm_name(name)
             vid = self._index.get(n)
             if not vid:
@@ -110,6 +148,20 @@ class VenueRegistry:
             return None
         closed = self.closed_match(name)
         return self._provisional(ev, closed)
+
+    def mentioned_venue(self, text: Optional[str]) -> Optional[str]:
+        """The one curated venue named in free text, or None if none or several are named."""
+        if not text:
+            return None
+        blob = _squash(text)
+        found = {}  # vid -> matched keys
+        for k, vid in self._mention_keys:
+            if k in blob:
+                found.setdefault(vid, set()).add(k)
+        # "Louis' Loft" also contains "Louis'": drop a venue whose every match lies inside another venue's match.
+        hits = {vid for vid, ks in found.items()
+                if not all(any(k != ok and k in ok for o, oks in found.items() if o != vid for ok in oks) for k in ks)}
+        return next(iter(hits)) if len(hits) == 1 else None
 
     def _absorb_geo(self, vid: str, ev: RawEvent):
         v = self.venues[vid]

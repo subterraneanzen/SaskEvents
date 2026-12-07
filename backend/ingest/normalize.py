@@ -146,7 +146,7 @@ def detect_status(*texts: Optional[str]) -> str:
 # ---------- performers from titles ----------
 _SPLIT = re.compile(r"\s+(?:w/|with|ft\.?|feat\.?|featuring|and guests?|\+)\s+|\s*,\s*|\s+/\s+|\s+\|\s+", re.I)
 _NON_PERFORMER = re.compile(
-    r"\b(trivia|bingo|karaoke|night|party|clubbing|day party|over 30|festival|fest|presents?|tour|show|release|open mic|jam|"
+    r"\b(trivia|bingo|karaoke|quiz|drag|craft fair|fair|bazaar|paint nite|screening|speed dating|board games?|game night|tournament|night|nite|party|clubbing|day party|over 30|festival|fest|presents?|tour|show|release|open mic|jam|"
     r"comedy|tickets?|tba|guests?|special|edition|live at|xmas|christmas|new year|art nite|dj night|"
     r"close out|celebration|brunch|market|workshop|sold out|winterruption|cancell?ed|postponed|\d+\s*[ap]m)\b",
     re.I,
@@ -192,13 +192,13 @@ CATEGORIES = [
 
 _RULES: list[tuple[str, str, list[str]]] = [
     # (category, regex, extra tags)
-    ("sports", r"\b(vs\.?|versus|hockey|saskatoon blades|saskatchewan rush|huskies|basketball|football|baseball|game day|home game|curling|wrestling|boxing)\b", []),
+    ("sports", r"\b(vs\.?|versus|hockey|pickleball|saskatoon blades|saskatchewan rush|huskies|basketball|football|baseball|game day|home game|curling|wrestling|boxing)\b", []),
     ("family", r"\b(storytime|story time|kids?|children'?s|family|puppet|toddler|baby)\b", ["family"]),
-    ("workshop", r"\b(workshop|class|lessons?|masterclass|course|seminar|clinic)\b", []),
+    ("workshop", r"\b(workshop|class|lessons?|masterclass|course|seminar|clinic|paint nite|paint night|sip (?:and|&|n) paint)\b", []),
     ("comedy", r"\b(comedy|comedian|stand[- ]?up|improv|roast)\b", []),
     ("theatre", r"\b(theatre|theater|the play|musical|ballet|opera|dance theatre|drama|cabaret)\b", []),
-    ("market", r"\b(market|craft fair|bazaar|makers|flea|vendor)\b", []),
-    ("community", r"\b(trivia|bingo|pop quiz|quiz night|meet ?up|fundraiser|gala|drag)\b", []),
+    ("market", r"\b(market|craft fair|craft sale|bazaar|makers|flea|vendors?|artisan fair|holiday fair|christmas fair|trade show|pottery sale)\b", []),
+    ("community", r"\b(trivia|bingo|pop quiz|quiz night|pub stumpers|meet ?up|fundraiser|gala|drag|speed dating|board games?|game night|games night|ping pong|pool tournament|darts)\b", []),
     ("other_music", r"\b(dj|karaoke|rave|club night|dance party|day party|daytime clubbing|emo night)\b", []),
     ("arts_culture", r"\b(exhibit|exhibition|gallery|art nite|art night|film|screening|cinema|museum|lecture|talk|reading|poetry|story slam)\b", []),
     ("live_music", r"(?:^|\s)w/\s|\b(band|concert|live music|tour|songwriter|ep release|album|tribute|jazz|blues|orchestra|symphony|quartet|quintet|trio|choir|acoustic|bluegrass|folk|rock|punk|metal|hip hop|country|piano|guitar|unplugged|in concert)\b", []),
@@ -209,7 +209,8 @@ _MUSIC_WORDS = r"\b(band|singer|songwriter|album|record|music|musician|guitar|to
 
 _TAG_RULES = [
     ("dj", r"\bdj\b"), ("open_mic", r"open mic"), ("jam", r"\bjam\b|jam session"), ("karaoke", r"karaoke"),
-    ("trivia", r"trivia|pop quiz"), ("bingo", r"bingo"), ("drag", r"\bdrag\b"), ("tribute", r"tribute"),
+    ("trivia", r"trivia|pop quiz|quiz night|pub stumpers"), ("bingo", r"bingo"), ("market", r"\bmarket|craft fair|craft sale|bazaar"),
+    ("games", r"board games?|game night|games night|ping pong|darts"), ("drag", r"\bdrag\b"), ("tribute", r"tribute"),
     ("festival", r"festival|winterruption"), ("seasonal", r"christmas|xmas|halloween|new year"),
     ("jazz", r"\bjazz"), ("blues", r"\bblues"), ("punk", r"\bpunk"), ("metal", r"\bmetal"),
     ("country", r"\bcountry"), ("folk", r"\bfolk"), ("hip_hop", r"hip[- ]?hop|\brap"), ("comedy", r"comedy|improv"),

@@ -37,6 +37,9 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -62,6 +65,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ca.saskevents.app.domain.DatePreset
 import ca.saskevents.app.domain.EventItem
+import ca.saskevents.app.domain.QuickType
+import ca.saskevents.app.domain.quickType
+import ca.saskevents.app.domain.toggleQuickType
 import ca.saskevents.app.domain.timeLabel
 import ca.saskevents.app.domain.relativeDayLabel
 import ca.saskevents.app.ui.appViewModel
@@ -82,7 +88,7 @@ private val DAY_FMT = DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.CANADA)
 private val SHORT = DateTimeFormatter.ofPattern("MMM d", Locale.CANADA)
 private val MONTH = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.CANADA)
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun DiscoverScreen(onOpenEvent: (String) -> Unit, onOpenVenue: (String) -> Unit = {}, jumpTo: LocalDate? = null, onJumpConsumed: () -> Unit = {}) {
     val vm = appViewModel { DiscoverViewModel(it) }
@@ -164,6 +170,23 @@ fun DiscoverScreen(onOpenEvent: (String) -> Unit, onOpenVenue: (String) -> Unit 
                 TextButton(onClick = vm::clearFilters) { Text("Clear filters") }
             }
             Text("${s.totalInRange} events", style = MaterialTheme.typography.labelSmall, color = Palette.InkSoft, modifier = Modifier.padding(end = 8.dp))
+        }
+        // ---------- quick type chips (music, comedy, bar nights, markets, arts)
+        val selectedType = s.filters.quickType
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth().testTag("quickTypes"),
+        ) {
+            items(QuickType.entries, key = { it.name }) { q ->
+                FilterChip(
+                    selected = q == selectedType,
+                    onClick = { vm.setFilters(s.filters.toggleQuickType(q)) },
+                    label = { Text(q.label) },
+                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Palette.SageMist, selectedLabelColor = Palette.SageDeep),
+                    modifier = Modifier.testTag("quickType_${q.name}"),
+                )
+            }
         }
         SyncBanner(s.settings.lastSyncMillis, s.settings.lastSyncError, s.settings.lastAttemptMillis)
         HorizontalDivider(color = Palette.Line)
