@@ -141,3 +141,17 @@ def test_generic_venue_uses_meta_description(reg):
 
     jsonld.fill_generic_venues([listing], F())
     assert reg.resolve(listing) == "black-cat-tavern"
+
+
+def test_generic_address_also_triggers_detail_read(reg):
+    from ingest.adapters import jsonld
+
+    listing = ev("Holiday Themed Drag Trivia", "Saskatoon", address="Saskatoon, SK")
+    page = '<meta name="description" content="Drag trivia hosted at @blackcattavern">'
+
+    class F:
+        def get(self, url, **kw):
+            return type("R", (), {"text": page})()
+
+    assert jsonld.fill_generic_venues([listing], F()) == 1
+    assert reg.resolve(listing) == "black-cat-tavern"

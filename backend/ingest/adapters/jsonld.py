@@ -217,7 +217,7 @@ def fill_generic_venues(events: list[RawEvent], fetcher, limit: int = 15) -> int
     for ev in events:
         if done >= limit:
             break
-        if not is_generic_place(ev.venue_name) or ev.venue_address or ev.description or not ev.source_url \
+        if not is_generic_place(ev.venue_name) or not is_generic_place(ev.venue_address) or ev.description or not ev.source_url \
                 or ev.source_url in seen:
             continue
         seen.add(ev.source_url)
@@ -240,7 +240,7 @@ def fill_generic_venues(events: list[RawEvent], fetcher, limit: int = 15) -> int
         ev.description = (d.description if d else None) or meta or ev.description
         if not d:
             continue
-        if not is_generic_place(d.venue_name) or d.venue_address:
+        if not is_generic_place(d.venue_name) or not is_generic_place(d.venue_address):
             ev.venue_name, ev.venue_address = d.venue_name, d.venue_address
             ev.venue_lat, ev.venue_lon = d.venue_lat, d.venue_lon
         ev.age_text = ev.age_text or d.age_text

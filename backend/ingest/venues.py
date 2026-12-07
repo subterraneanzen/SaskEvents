@@ -118,7 +118,7 @@ class VenueRegistry:
             vid = self.mentioned_venue(" ".join(x for x in (ev.title, ev.description) if x))
             if vid:
                 return vid
-        if name and not (is_generic_place(name) and ev.venue_address):
+        if name and not is_generic_place(name):
             n = norm_name(name)
             vid = self._index.get(n)
             if not vid:
