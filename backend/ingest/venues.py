@@ -144,8 +144,8 @@ class VenueRegistry:
                     continue
                 if haversine_km(ev.venue_lat, ev.venue_lon, v["lat"], v["lon"]) < 0.08 and toks & norm_tokens(v["name"]):
                     return vid
-        if not name:
-            return None
+        if not name or is_generic_place(name):
+            return None  # "Saskatoon, SK" is not a venue; the app shows the event without one
         closed = self.closed_match(name)
         return self._provisional(ev, closed)
 

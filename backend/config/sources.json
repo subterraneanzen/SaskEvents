@@ -88,7 +88,7 @@
       "tier": 4,
       "enabled": true,
       "frequencyHours": 24,
-      "options": {},
+      "options": {"detailsForGenericVenue": true},
       "notes": "schema.org Event JSON-LD, same format as the other AllEvents pages. Tier 4: discovery only, never venue confirmation. Stand-up, improv and comedy nights (Art Bar, Broadway, bars). Also catches drag trivia nights whose venue is only named in the description."
     },
     {
@@ -99,7 +99,7 @@
       "tier": 4,
       "enabled": true,
       "frequencyHours": 24,
-      "options": {"extraPages": ["https://allevents.in/saskatoon/trivia", "https://allevents.in/saskatoon/bingo", "https://allevents.in/saskatoon/karaoke"]},
+      "options": {"detailsForGenericVenue": true, "extraPages": ["https://allevents.in/saskatoon/trivia", "https://allevents.in/saskatoon/bingo", "https://allevents.in/saskatoon/karaoke"]},
       "notes": "schema.org Event JSON-LD, same format as the other AllEvents pages. Tier 4: discovery only, never venue confirmation. Bar nights that are not concerts: drag shows, trivia, bingo, karaoke, theme parties (Black Cat, Amigos, Capitol, pubs). The trivia/bingo/karaoke pages are keyword searches and also return unrelated events, which are categorised normally."
     },
     {
@@ -110,7 +110,7 @@
       "tier": 4,
       "enabled": true,
       "frequencyHours": 24,
-      "options": {"extraPages": ["https://allevents.in/saskatoon/markets"]},
+      "options": {"detailsForGenericVenue": true, "extraPages": ["https://allevents.in/saskatoon/markets"]},
       "notes": "schema.org Event JSON-LD, same format as the other AllEvents pages. Tier 4: discovery only, never venue confirmation. Art nights, screenings, paint nights, craft fairs and holiday markets. The markets page is a keyword search and also returns some conferences."
     },
     {

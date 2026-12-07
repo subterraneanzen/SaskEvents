@@ -111,6 +111,11 @@ fun DiscoverScreen(onOpenEvent: (String) -> Unit, onOpenVenue: (String) -> Unit 
         vm.scrollConsumed()
     }
 
+    // Venue matches sit at the top of the list: show them when the search text changes.
+    LaunchedEffect(s.filters.keyword, s.venueMatches.isNotEmpty()) {
+        if (s.filters.keyword.isNotBlank()) listState.scrollToItem(0)
+    }
+
     Column(Modifier.fillMaxSize().background(Palette.Paper)) {
         // ---------- header
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {

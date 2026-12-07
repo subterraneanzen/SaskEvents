@@ -208,6 +208,36 @@ def _to_raw(ev: dict, source: dict, page_url: str) -> Optional[RawEvent]:
     )
 
 
+def fill_generic_venues(events: list[RawEvent], fetcher, limit: int = 15) -> int:
+    """Listings whose venue is only "Saskatoon, SK" and that carry no description: read the event's own page,
+    whose JSON-LD usually has the full text (where the venue is named) and sometimes a real location."""
+    from ..venues import is_generic_place
+    done = 0
+    seen: set[str] = set()
+    for ev in events:
+        if done >= limit:
+            break
+        if not is_generic_place(ev.venue_name) or ev.venue_address or ev.description or not ev.source_url \
+                or ev.source_url in seen:
+            continue
+        seen.add(ev.source_url)
+        try:
+            detail = parse_html(fetcher.get(ev.source_url).text, {"id": ev.source_id}, ev.source_url)
+        except Exception as e:  # detail pages are a bonus; the listing entry stays as it is
+            log.warning("detail page failed: %s: %s", ev.source_url, e)
+            continue
+        done += 1
+        d = next((x for x in detail if x.start_date == ev.start_date), detail[0] if detail else None)
+        if not d:
+            continue
+        ev.description = d.description or ev.description
+        if not is_generic_place(d.venue_name) or d.venue_address:
+            ev.venue_name, ev.venue_address = d.venue_name, d.venue_address
+            ev.venue_lat, ev.venue_lon = d.venue_lat, d.venue_lon
+        ev.age_text = ev.age_text or d.age_text
+    return done
+
+
 def fetch(source: dict, fetcher, today=None) -> list[RawEvent]:
     urls = [source["url"]] + list(source.get("options", {}).get("extraPages", []))
     out: list[RawEvent] = []
@@ -221,4 +251,6 @@ def fetch(source: dict, fetcher, today=None) -> list[RawEvent]:
                 raise
     for e in errors:
         log.warning("extra page failed: %s", e)
+    if source.get("options", {}).get("detailsForGenericVenue"):
+        fill_generic_venues(out, fetcher)
     return out

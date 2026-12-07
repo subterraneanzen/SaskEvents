@@ -96,3 +96,32 @@ def test_non_music_sources_configured():
     for sid in ("allevents-comedy", "allevents-nightlife", "allevents-arts-markets"):
         s = SOURCES[sid]
         assert s["enabled"] and s["adapter"] == "jsonld" and s["tier"] == 4 and s["frequencyHours"] == 24
+
+
+def test_generic_venue_listing_reads_event_page(reg):
+    from ingest.adapters import jsonld
+
+    listing = ev("Holiday Themed Drag Trivia", "Saskatoon, SK")
+    listing.source_url = "https://allevents.in/saskatoon/holiday-themed-drag-trivia/1"
+    page = """<script type="application/ld+json">{"@type":"Event","name":"Holiday Themed Drag Trivia",
+      "startDate":"2026-12-16T19:00:00-06:00","location":{"@type":"Place","name":"Saskatoon, SK"},
+      "description":"Holiday drag trivia hosted at @blackcattavern! 19+ I.D. required"}</script>"""
+
+    class R:
+        text = page
+
+    class F:
+        calls = 0
+
+        def get(self, url, **kw):
+            F.calls += 1
+            return R()
+
+    assert jsonld.fill_generic_venues([listing, ev("Show", "Art Bar")], F()) == 1
+    assert F.calls == 1  # only the listing with a generic venue
+    assert "blackcattavern" in listing.description
+    assert reg.resolve(listing) == "black-cat-tavern"
+
+
+def test_generic_place_is_not_made_a_venue(reg):
+    assert reg.resolve(ev("Mystery Bingo", "Saskatoon, SK", "Bring a dauber")) is None
