@@ -125,3 +125,19 @@ def test_generic_venue_listing_reads_event_page(reg):
 
 def test_generic_place_is_not_made_a_venue(reg):
     assert reg.resolve(ev("Mystery Bingo", "Saskatoon, SK", "Bring a dauber")) is None
+
+
+def test_generic_venue_uses_meta_description(reg):
+    from ingest.adapters import jsonld
+
+    listing = ev("Holiday Themed Drag Trivia", "Saskatoon, SK")
+    page = """<html><head><meta property="og:description" content="Drag trivia at @blackcattavern, 7 PM">
+      <script type="application/ld+json">{"@type":"Event","name":"Holiday Themed Drag Trivia",
+      "startDate":"2026-12-16T19:00:00-06:00","location":{"@type":"Place","name":"Saskatoon, SK"}}</script></head></html>"""
+
+    class F:
+        def get(self, url, **kw):
+            return type("R", (), {"text": page})()
+
+    jsonld.fill_generic_venues([listing], F())
+    assert reg.resolve(listing) == "black-cat-tavern"

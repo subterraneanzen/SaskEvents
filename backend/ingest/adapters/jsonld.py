@@ -222,15 +222,24 @@ def fill_generic_venues(events: list[RawEvent], fetcher, limit: int = 15) -> int
             continue
         seen.add(ev.source_url)
         try:
-            detail = parse_html(fetcher.get(ev.source_url).text, {"id": ev.source_id}, ev.source_url)
+            html = fetcher.get(ev.source_url).text
+            detail = parse_html(html, {"id": ev.source_id}, ev.source_url)
         except Exception as e:  # detail pages are a bonus; the listing entry stays as it is
             log.warning("detail page failed: %s: %s", ev.source_url, e)
             continue
         done += 1
         d = next((x for x in detail if x.start_date == ev.start_date), detail[0] if detail else None)
+        # The page text, when the JSON-LD has none: AllEvents puts it in the description meta tags.
+        meta = None
+        soup = BeautifulSoup(html, "lxml")
+        for attrs in ({"property": "og:description"}, {"name": "description"}):
+            m = soup.find("meta", attrs=attrs)
+            if m and (m.get("content") or "").strip():
+                meta = unescape_all(m["content"]).strip()
+                break
+        ev.description = (d.description if d else None) or meta or ev.description
         if not d:
             continue
-        ev.description = d.description or ev.description
         if not is_generic_place(d.venue_name) or d.venue_address:
             ev.venue_name, ev.venue_address = d.venue_name, d.venue_address
             ev.venue_lat, ev.venue_lon = d.venue_lat, d.venue_lon
