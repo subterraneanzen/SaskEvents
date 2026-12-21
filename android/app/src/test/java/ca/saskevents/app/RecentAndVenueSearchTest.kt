@@ -38,10 +38,10 @@ class RecentAndVenueSearchTest {
         val groups = groupByAnnounced(listOf(
             item("c", "2026-11-20T19:00:00+00:00"),
             item("a", "2026-11-23T07:00:00+00:00"),
-            item("d", "2026-11-10T19:00:00+00:00"),
+            item("d", "2026-11-19T19:00:00+00:00"),
             item("b", "2026-11-22T20:00:00+00:00"),
         ), today)
-        assertEquals(listOf("Added today", "Added yesterday", "Added Fri, Nov 20", "Added Tue, Nov 10"), groups.map { it.first })
+        assertEquals(listOf("Added today", "Added yesterday", "Added Fri, Nov 20", "Added Thu, Nov 19"), groups.map { it.first })
         assertEquals(listOf("a", "b", "c", "d"), groups.flatMap { g -> g.second.map { it.event.id } })
     }
 

@@ -60,7 +60,7 @@ class RecentViewModel(private val c: AppContainer) : ViewModel() {
     fun toggleBookmark(e: EventEntity) { viewModelScope.launch { c.repository.toggleBookmark(e) } }
 }
 
-private val ADDED_DAY = DateTimeFormatter.ofPattern("EEE, MMM d", Locale.CANADA)
+private val ADDED_DAY = DateTimeFormatter.ofPattern("EEE, MMM d", Locale.ENGLISH)
 
 /**
  * Sorts events by when they were added (newest first) and groups them under one header per day they were added:
