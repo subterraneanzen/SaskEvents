@@ -63,8 +63,11 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         if: always()
+        # Artifact storage quota can run out; the APK is still published to the "latest" release below.
+        continue-on-error: true
         with:
           name: yxe-events-build
+          retention-days: 3
           path: out/
 
       - name: Publish rolling "latest" release
