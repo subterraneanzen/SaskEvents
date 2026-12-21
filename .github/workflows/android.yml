@@ -22,6 +22,7 @@ jobs:
         working-directory: android
     steps:
       - name: Free disk space for the emulator
+        working-directory: /home/runner
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL || true
           df -h /
