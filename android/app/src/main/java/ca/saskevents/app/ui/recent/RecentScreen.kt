@@ -37,6 +37,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** How far back "Recently announced" looks. */
 const val RECENT_DAYS = 21
@@ -58,16 +60,26 @@ class RecentViewModel(private val c: AppContainer) : ViewModel() {
     fun toggleBookmark(e: EventEntity) { viewModelScope.launch { c.repository.toggleBookmark(e) } }
 }
 
-/** Groups events (already newest-announced first) into "Today", "Yesterday", "This week" and "Earlier". */
+private val ADDED_DAY = DateTimeFormatter.ofPattern("EEE, MMM d", Locale.CANADA)
+
+/**
+ * Sorts events by when they were added (newest first) and groups them under one header per day they were added:
+ * "Added today", "Added yesterday", then "Added Wed, Dec 16". Shows added in the same daily check share a
+ * timestamp, so within a day they are listed by show date.
+ */
 internal fun groupByAnnounced(items: List<EventItem>, today: LocalDate): List<Pair<String, List<EventItem>>> {
     fun day(e: EventItem) = e.event.announcedAt?.let { Instant.ofEpochMilli(it).atZone(LOCAL_ZONE).toLocalDate() } ?: today
-    return items.groupBy { e ->
+    val sorted = items.sortedWith(
+        compareByDescending<EventItem> { it.event.announcedAt ?: Long.MAX_VALUE }
+            .thenBy { it.event.startEpochDay }
+            .thenBy { it.event.startMinutes ?: 0 }
+    )
+    return sorted.groupBy { e ->
         val d = day(e)
         when {
-            !d.isBefore(today) -> "Announced today"
-            d == today.minusDays(1) -> "Announced yesterday"
-            !d.isBefore(today.minusDays(6)) -> "Announced this week"
-            else -> "Announced earlier"
+            !d.isBefore(today) -> "Added today"
+            d == today.minusDays(1) -> "Added yesterday"
+            else -> "Added " + d.format(ADDED_DAY)
         }
     }.toList()
 }
@@ -78,7 +90,7 @@ fun RecentScreen(onOpenEvent: (String) -> Unit) {
     val s by vm.state.collectAsState()
     Column(Modifier.fillMaxSize().background(Palette.Paper)) {
         Text("Recently announced", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(start = 16.dp, top = 12.dp))
-        Text("New listings from the last $RECENT_DAYS days, newest first", style = MaterialTheme.typography.bodyMedium,
+        Text("Shows added in the last $RECENT_DAYS days, most recently added first", style = MaterialTheme.typography.bodyMedium,
             color = Palette.InkSoft, modifier = Modifier.padding(start = 16.dp, bottom = 6.dp))
         HorizontalDivider(color = Palette.Line)
         if (s.loaded && s.groups.isEmpty()) {

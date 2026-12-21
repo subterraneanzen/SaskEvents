@@ -34,12 +34,15 @@ class RecentAndVenueSearchTest {
             EventItem(EventDto(id = id, title = id, startDate = "2026-12-01", firstSeen = firstSeen).toEntity(baseline), null, emptyList(), null, false)
         // Saskatoon is UTC-6 all year: 2026-11-23T07:00Z is 01:00 on Nov 23 locally.
         val today = LocalDate.of(2026, 11, 23)
+        // Given out of order: the list is sorted by when each show was added, newest first.
         val groups = groupByAnnounced(listOf(
-            item("a", "2026-11-23T07:00:00+00:00"),
-            item("b", "2026-11-22T20:00:00+00:00"),
             item("c", "2026-11-20T19:00:00+00:00"),
+            item("a", "2026-11-23T07:00:00+00:00"),
+            item("d", "2026-11-10T19:00:00+00:00"),
+            item("b", "2026-11-22T20:00:00+00:00"),
         ), today)
-        assertEquals(listOf("Announced today", "Announced yesterday", "Announced this week"), groups.map { it.first })
+        assertEquals(listOf("Added today", "Added yesterday", "Added Fri, Nov 20", "Added Tue, Nov 10"), groups.map { it.first })
+        assertEquals(listOf("a", "b", "c", "d"), groups.flatMap { g -> g.second.map { it.event.id } })
     }
 
     private fun venue(id: String, name: String, hood: String? = null) =

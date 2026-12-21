@@ -1,4 +1,4 @@
-from . import amigos, broadway, elfsight, ics, jsonld, jumpcomedy, squarespace_blog, ticketmaster
+from . import amigos, broadway, elfsight, ics, jsonld, jumpcomedy, showpass, squarespace_blog, ticketmaster
 
 ADAPTERS = {
     "amigos_html": amigos.fetch,
@@ -9,6 +9,7 @@ ADAPTERS = {
     "ticketmaster_api": ticketmaster.fetch,
     "squarespace_blog": squarespace_blog.fetch,
     "jumpcomedy_widget": jumpcomedy.fetch,
+    "showpass_api": showpass.fetch,
 }
 
 

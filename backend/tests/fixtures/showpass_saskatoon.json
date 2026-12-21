@@ -1,0 +1,256 @@
+{
+ "count": 6,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "type": "event",
+   "date_time_to_be_determined": false,
+   "timezone": "America/Regina",
+   "is_recurring": false,
+   "external_link": null,
+   "inventory_sold_out": false,
+   "sold_out": false,
+   "status": "sp_event_active",
+   "virtual_type": null,
+   "categories": [
+    "music"
+   ],
+   "tags": [
+    "music"
+   ],
+   "artists": [
+    {
+     "id": 5820,
+     "name": "Chixdiggit!",
+     "type": "group"
+    },
+    {
+     "id": 3271,
+     "name": "Teenage Bottlerocket",
+     "type": "group"
+    }
+   ],
+   "sub_items": [
+    {
+     "id": 4696812,
+     "name": "General Admission",
+     "price": "32.50"
+    }
+   ],
+   "uuid": "54bbafdf-9a75-424e-9286-c852ca38a3e2",
+   "item_id": 1588319,
+   "venue": {
+    "id": 638,
+    "name": "StepKid Events"
+   },
+   "name": "Teenage Bottlerocket w/ Chixdiggit & So-Cho Pistons",
+   "description_without_html": "StepKid Events Is Proud To Present:Teenage BottlerocketChixdiggitSo-Cho PistonsMarch 25 2027Black Cat TavernDoors: 7:00PMAges: 19+Tickets On Sale Now!",
+   "starts_on": "2027-03-26T01:00:00Z",
+   "ends_on": "2027-03-26T04:30:00Z",
+   "frontend_details_url": "https://www.showpass.com/tbryxe2027/",
+   "slug": "tbryxe2027",
+   "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/stepkid-events/images/997307ad-9f8.jpg",
+   "location": {
+    "city": "Saskatoon",
+    "name": "Black Cat Tavern",
+    "country": "Canada",
+    "position": "52.11746309999999,-106.65656039999999",
+    "province": "Saskatchewan",
+    "postal_code": "S7N 1B5",
+    "street_name": "801 Broadway Ave"
+   }
+  },
+  {
+   "type": "event",
+   "date_time_to_be_determined": false,
+   "timezone": "America/Regina",
+   "is_recurring": false,
+   "external_link": null,
+   "inventory_sold_out": false,
+   "sold_out": false,
+   "status": "sp_event_active",
+   "virtual_type": null,
+   "categories": [
+    "music"
+   ],
+   "tags": [
+    "music"
+   ],
+   "artists": null,
+   "sub_items": [],
+   "uuid": "tbr-regina",
+   "venue": {
+    "id": 638,
+    "name": "StepKid Events"
+   },
+   "name": "Teenage Bottlerocket w/ Chixdiggit & So-Cho Pistons",
+   "starts_on": "2027-03-25T01:00:00Z",
+   "ends_on": "2027-03-25T04:30:00Z",
+   "frontend_details_url": "https://www.showpass.com/tbryqr/",
+   "slug": "tbryqr",
+   "location": {
+    "city": "Regina",
+    "name": "The Exchange",
+    "street_name": "2431 8th Ave",
+    "position": "50.4564921,-104.6155298"
+   }
+  },
+  {
+   "type": "event",
+   "date_time_to_be_determined": false,
+   "timezone": "America/Regina",
+   "is_recurring": false,
+   "external_link": null,
+   "inventory_sold_out": false,
+   "sold_out": false,
+   "status": "sp_event_active",
+   "virtual_type": null,
+   "categories": [
+    "music"
+   ],
+   "tags": [
+    "music"
+   ],
+   "artists": null,
+   "sub_items": [
+    {
+     "price": "25.00"
+    },
+    {
+     "price": "45.00"
+    }
+   ],
+   "uuid": "9e608d2c-f59c-419c-85f4-d26d1a1349f7",
+   "venue": {
+    "id": 536,
+    "name": "Capitol Music Club"
+   },
+   "name": "The Annual Boxing Day Bash with The Steadies",
+   "description_without_html": "The Annual Boxing Day Bash - Live Album Release PartyThe Steadies & The GaffVIP $45 | Doors at 7pm General Admission $25 | Doors at 8pm 19+ Show",
+   "starts_on": "2026-12-27T01:00:00Z",
+   "ends_on": "2026-12-27T08:00:00Z",
+   "frontend_details_url": "https://www.showpass.com/annual-boxing-day-bash/",
+   "slug": "annual-boxing-day-bash",
+   "location": {
+    "name": "Capitol Music Club",
+    "street_name": "244 1st Ave N",
+    "city": "Saskatoon",
+    "province": "Saskatchewan",
+    "postal_code": "S7K 1X1",
+    "position": "52.1314216,-106.6639098"
+   }
+  },
+  {
+   "type": "event",
+   "date_time_to_be_determined": false,
+   "timezone": "America/Regina",
+   "is_recurring": false,
+   "external_link": null,
+   "inventory_sold_out": false,
+   "sold_out": true,
+   "status": "sp_event_active",
+   "virtual_type": null,
+   "categories": [
+    "music"
+   ],
+   "tags": [
+    "music"
+   ],
+   "artists": null,
+   "sub_items": [],
+   "uuid": "jade",
+   "venue": {
+    "id": 18289,
+    "name": "Black Cat Tavern"
+   },
+   "name": "Jade Elephant w/ Guests",
+   "starts_on": "2027-01-31T03:00:00Z",
+   "ends_on": "2027-01-31T07:00:00Z",
+   "frontend_details_url": "https://www.showpass.com/jade-elephant-w-guests/",
+   "slug": "jade-elephant-w-guests",
+   "location": {
+    "city": "Saskatoon",
+    "name": "Black Cat Tavern",
+    "country": "Canada",
+    "position": "52.11746309999999,-106.65656039999999",
+    "province": "Saskatchewan",
+    "postal_code": "S7N 1B5",
+    "street_name": "801 Broadway Ave"
+   }
+  },
+  {
+   "type": "event",
+   "date_time_to_be_determined": false,
+   "timezone": "America/Regina",
+   "is_recurring": true,
+   "external_link": null,
+   "inventory_sold_out": false,
+   "sold_out": false,
+   "status": "sp_event_active",
+   "virtual_type": null,
+   "categories": [
+    "comedy",
+    "arts_and_theatres"
+   ],
+   "tags": [
+    "music"
+   ],
+   "artists": null,
+   "sub_items": [],
+   "uuid": "875dc746-ebb0-4c30-a222-739c21ad8f68",
+   "venue": {
+    "id": 14474,
+    "name": "The Comedy Pit"
+   },
+   "name": "The Comedy Pit - A Showcase of CLEAN Stand-up Comedy",
+   "starts_on": "2027-01-06T01:00:00Z",
+   "ends_on": "2027-04-28T02:30:00Z",
+   "frontend_details_url": "https://www.showpass.com/the-comedy-pit-a-showcase-of-clean-stand-up-comedy-4/",
+   "slug": "comedy-pit",
+   "location": {
+    "name": "Art Bar",
+    "street_name": "229 20th St W",
+    "city": "Saskatoon",
+    "postal_code": "S7M 0W8",
+    "position": "52.125988,-106.672841"
+   }
+  },
+  {
+   "type": "event",
+   "date_time_to_be_determined": false,
+   "timezone": "America/Regina",
+   "is_recurring": false,
+   "external_link": null,
+   "inventory_sold_out": false,
+   "sold_out": false,
+   "status": "sp_event_active",
+   "virtual_type": null,
+   "categories": [
+    "music"
+   ],
+   "tags": [
+    "music"
+   ],
+   "artists": null,
+   "sub_items": [],
+   "uuid": "old",
+   "venue": {
+    "id": 536,
+    "name": "Capitol Music Club"
+   },
+   "name": "Past show",
+   "starts_on": "2026-11-01T03:00:00Z",
+   "ends_on": "2026-11-01T06:00:00Z",
+   "slug": "past",
+   "location": {
+    "name": "Capitol Music Club",
+    "street_name": "244 1st Ave N",
+    "city": "Saskatoon",
+    "province": "Saskatchewan",
+    "postal_code": "S7K 1X1",
+    "position": "52.1314216,-106.6639098"
+   }
+  }
+ ]
+}

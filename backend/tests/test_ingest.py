@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from ingest.adapters import amigos, broadway, elfsight, ics, jsonld, jumpcomedy
+from ingest.adapters import amigos, broadway, elfsight, ics, jsonld, jumpcomedy, showpass
 from ingest.main import run
 from ingest.normalize import infer_category, parse_age, parse_price, performers_from_title
 
@@ -31,6 +31,28 @@ def test_amigos_listing_and_detail():
     assert "Rocanville" in lach.description
     assert lach.ticket_url.endswith("event=308")
     assert lach.price_text is None  # not stated -> not guessed
+
+
+def test_showpass_saskatoon():
+    data = json.loads((FX / "showpass_saskatoon.json").read_text())
+    evs = showpass.parse_results(data["results"], SRC["showpass"], today=date(2026, 12, 21))
+    titles = [e.title for e in evs]
+    assert "Past show" not in titles
+    assert len([t for t in titles if "Bottlerocket" in t]) == 1  # Regina date dropped (location filter)
+    tbr = next(e for e in evs if "Bottlerocket" in e.title)
+    assert tbr.start_date == date(2027, 3, 25) and tbr.start_time == time(19, 0)  # UTC -> America/Regina
+    assert tbr.venue_name == "Black Cat Tavern" and tbr.venue_address.startswith("801 Broadway Ave")
+    assert tbr.age_text == "19+" and tbr.doors_time == time(19, 0)
+    assert tbr.price_min == 32.5 and tbr.price_text == "$32.50 + fees"
+    assert {p.name for p in tbr.performers} == {"Chixdiggit!", "Teenage Bottlerocket"}
+    assert tbr.end_date is None  # ends after midnight, still one night
+    assert tbr.ticket_url == "https://www.showpass.com/tbryxe2027/"
+    cap = next(e for e in evs if "Boxing Day" in e.title)
+    assert cap.price_text == "$25–$45 + fees"
+    jade = next(e for e in evs if "Jade" in e.title)
+    assert "sold_out" in jade.tags
+    pit = next(e for e in evs if "Comedy Pit" in e.title)
+    assert pit.end_date is None and pit.category_hint == "comedy"  # recurring parent: no fake 4-month span
 
 
 def test_elfsight_blackcat():
@@ -111,6 +133,7 @@ class FixtureFetcher:
             elfsight.BOOT_URL: "elfsight_boot.json",
             jumpcomedy.WIDGET_URL.format(id=8): "jumpcomedy_artbar.json",
             jumpcomedy.WIDGET_URL.format(id=9): "jumpcomedy_artbar.json",
+            showpass.DISCOVERY_URL: "showpass_saskatoon.json",
         }
 
     def get(self, url, params=None, headers=None, check_robots=True):

@@ -1,11 +1,12 @@
 # Known limitations
 
 ## Sources
-* **Black Cat Tavern (mandatory source) is not ingested automatically.** Its calendar is an Elfsight widget whose
-  data host (`core.service.elfsight.com`) disallows bots in robots.txt. The adapter is written and tested, but the
-  job respects the block. Black Cat shows still appear via Songkick, AllEvents and Broadway Theatre ticketing, just
-  with less detail (no venue-supplied band links). Options: ask the venue for a feed (Elfsight can export iCal),
-  or add another official source for the venue.
+* **Black Cat Tavern's own calendar is not read automatically.** Its Elfsight widget loads its settings from
+  `core.service.elfsight.com`, which disallows bots in robots.txt, and the event titles on the newer
+  `widget-data.service.elfsight.com` host need a token issued by that blocked endpoint. The job respects this.
+  Black Cat's ticketed shows now arrive through **Showpass** (promoters sell them there), and its weekly bar nights
+  (punk rock bingo, karaoke, drag trivia, art nights) only when they are also posted on AllEvents. To get every bar
+  night: ask the venue for a feed (Elfsight can export iCal) or to post them on Showpass/AllEvents.
 * **Bandsintown (mandatory source) returns HTTP 403** to GitHub's servers (Cloudflare bot protection). The adapter
   is enabled and will work if the block lifts; there is no city-wide official API.
 * **Facebook events cannot be read.** Many small venues post only on Facebook/Instagram. Neither platform offers

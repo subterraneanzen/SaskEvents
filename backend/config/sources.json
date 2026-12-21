@@ -204,14 +204,14 @@
     },
     {
       "id": "showpass",
-      "name": "Showpass (Capitol Music Club, Black Cat, Amigos ticketing)",
-      "url": "https://www.showpass.com/api/public/discovery/",
-      "adapter": "manual",
+      "name": "Showpass – Saskatoon (Black Cat, Capitol, Coors & promoters)",
+      "url": "https://www.showpass.com/api/public/discovery/?q=saskatoon",
+      "adapter": "showpass_api",
       "tier": 3,
-      "enabled": false,
+      "enabled": true,
       "frequencyHours": 24,
-      "options": {},
-      "notes": "Showpass exposes a public JSON discovery API used by its widgets. Venue filtering was not verified, so it is disabled for now. Would add Capitol Music Club prices and age limits."
+      "options": {"queries": ["saskatoon"], "organizerIds": [18289, 536, 608], "cities": ["Saskatoon"], "maxPages": 5},
+      "notes": "Public discovery JSON used by Showpass's own pages and widgets; robots.txt allows /api/. Showpass 'venue' is the organiser (Black Cat Tavern 18289, Capitol Music Club 536, Coors Event Centre 608, or a promoter such as StepKid Events); 'location' is where the show is. We search q=saskatoon (matches the location) plus those organisers, keep only Saskatoon locations, and match venues by location name/address/coordinates. Main source for Black Cat's touring shows, which promoters sell on Showpass. Tier 3: ticketing, not the venue's own calendar."
     },
     {
       "id": "eventbrite-bassment",
