@@ -53,6 +53,8 @@ def test_showpass_saskatoon():
     assert "sold_out" in jade.tags
     pit = next(e for e in evs if "Comedy Pit" in e.title)
     assert pit.end_date is None and pit.category_hint == "comedy"  # recurring parent: no fake 4-month span
+    odd = dict(data["results"][0], uuid="odd-tz", timezone="Not/AZone")
+    assert showpass.parse_results([odd], SRC["showpass"], today=date(2026, 12, 21))[0].start_time == time(19, 0)
 
 
 def test_elfsight_blackcat():

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from typing import Optional
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from ..models import Performer, RawEvent
 from ..normalize import detect_status, parse_age, parse_doors, unescape_all
@@ -45,6 +45,14 @@ def _position(loc: dict) -> tuple[Optional[float], Optional[float]]:
         return None, None
 
 
+def _zone(name: Optional[str]) -> ZoneInfo:
+    # Some organisers use legacy names (Canada/Central) that slim tz databases lack; Saskatoon never changes offset.
+    try:
+        return ZoneInfo(name or "America/Regina")
+    except (ZoneInfoNotFoundError, ValueError):
+        return ZoneInfo("America/Regina")
+
+
 def parse_results(results: list[dict], source: dict, today: Optional[date] = None) -> list[RawEvent]:
     today = today or date.today()
     opts = source.get("options", {})
@@ -62,7 +70,7 @@ def parse_results(results: list[dict], source: dict, today: Optional[date] = Non
         start = ev.get("starts_on")
         if not title or not start:
             continue
-        tz = ZoneInfo(ev.get("timezone") or "America/Regina")
+        tz = _zone(ev.get("timezone"))
         try:
             s = datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(tz)
         except ValueError:
